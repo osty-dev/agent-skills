@@ -1,0 +1,66 @@
+apiVersion: osty.io/v1
+kind: FleetPolicy
+
+supplyChain:
+  defaultCooldownHours: 72
+  fastTrackVerifiedKEV: true
+  blockVerdicts:
+    - CONFIRMED_MALICIOUS
+    - QUARANTINED_HIGH_RISK
+  blockLicenseChanges: true
+  allowedLicenses: [Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC]
+  proxyFailureMode:
+    prodCI: FAIL_CLOSED
+    devLaptop: FAIL_OPEN_WITH_CACHE
+
+cadence:
+  maintenanceTrain:
+    schedule: "every Wednesday 10:00 UTC"
+    coalesceSeverities: [MEDIUM, LOW]
+  fastTrackSeverities: [CRITICAL, HIGH]
+
+ciGovernor:
+  maxConcurrentCampaignRuns: 4
+  routineBudgetPercent: 15
+  kevBurstBudgetPercent: 40
+  flakeControlRerun: true
+
+autonomy:
+  defaultTier: VERIFIED_PR
+  canaryDefaults:
+    soakMinutes: 45
+    maxErrorRateDeltaPct: 0.5
+    maxP99DeltaPct: 10
+    zeroOOMKills: true
+  tiers:
+    TIER_0:
+      maxAutonomy: VERIFIED_PR
+      requireObservabilityGate: true
+    TIER_1:
+      maxAutonomy: AUTO_MERGE_SAFE
+      allowStaleMainAutoRedeploy: false
+      requireObservabilityGate: true
+
+patchVerifier:
+  allowAgenticCodeMigrations: true
+  agenticMigrationMaxAutonomy: VERIFIED_PR
+  forbiddenPaths:
+    - ".github/workflows/**"
+    - "**/auth/**"
+    - "**/*.pem"
+  forbidUnlistedDependencies: true
+  forbidNewShellOrNetworkPrimitives: true
+
+killSwitch:
+  autoFreezeProxyOnConfirmedMalicious: true
+  autoRollbackStatelessWorkloads: true
+  statefulMigrationAction: CONTAIN_AND_FORWARD_REBUILD
+  requireDualControlForBroadRollback: true
+
+releaseGates:
+  freezeWindows:
+    - name: weekend-freeze
+      schedule: "0 18 * * FRI"
+      durationMinutes: 3840
+      appliesToTiers: [TIER_0]
+      reason: "No weekend production changes"
