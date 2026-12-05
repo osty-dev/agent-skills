@@ -5,6 +5,17 @@ Osty (osty.dev) is a pre-install supply-chain firewall, runtime lineage, upgrade
 This repository publishes the `osty-security` [Agent Skill](https://agentskills.io).
 It teaches coding agents such as Claude Code, Cursor, Codex and Antigravity to drive the Apache 2.0 `osty` CLI correctly instead of guessing flags.
 
+## Why coding agents need a supply-chain guardrail
+
+AI coding assistants routinely add new npm, PyPI and Go packages, bump lockfiles and configure MCP servers.
+That workflow creates three concrete supply-chain risks:
+
+- **Slopsquatting and hallucinated packages**: Attackers register package names that LLMs frequently invent so an autonomous `npm install` or `pip install` executes malicious code on the developer machine.
+- **Malicious install scripts and MCP servers**: Unvetted dependencies and third-party MCP servers can exfiltrate `.env` secrets, SSH keys or cloud credentials during install or startup.
+- **Policy drift**: Without explicit ground rules, an agent asked to fix a failing security check may weaken `.osty/policy.yaml` or add broad ignores instead of replacing the risky package.
+
+The `osty-security` skill trains Claude Code, Cursor, Codex and Antigravity to verify lockfiles and AI artifacts before install, explain blocks offline, and treat exit codes and signed verdicts as hard boundaries that must never be bypassed.
+
 ## What the skill does
 
 | Task | Command the agent runs |
