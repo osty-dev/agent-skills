@@ -20,9 +20,11 @@ The `osty-security` skill trains Claude Code, Cursor, Codex and Antigravity to v
 
 | Task | Command the agent runs |
 | --- | --- |
+| Run the zero-auth local stdio MCP server (`xray_repo`, `verify_lockfile`, `verify_ai_artifact`, `validate_policy`) | `osty mcp --root . --offline` |
 | Gate a lockfile before install | `osty verify --lockfile <path> --json` |
 | Write and check `.osty/policy.yaml` | `osty policy validate <path>` |
 | Explain offline why a package or CVE is allowed, held or blocked | `osty explain --package\|--lockfile\|--cve ... --cache <path>` |
+| Export OpenVEX v0.2.0 or signed JSON remediation evidence | `osty compliance openvex`, `osty compliance export` |
 | Sign and check CI provenance | `osty stamp`, `osty stamp verify`, `osty stamp keygen` |
 | Move signed intelligence into an air gap | `osty airgap export`, `osty airgap import` |
 
@@ -58,6 +60,13 @@ brew install osty-dev/tap/osty
 osty version
 ```
 
+To expose `xray_repo`, `verify_lockfile`, `verify_ai_artifact`, and `validate_policy` directly as native zero-auth local MCP tools in Claude Code (with zero OAuth login, zero source upload, and zero workspace writes):
+
+```bash
+claude mcp add osty-local -- osty mcp --root . --offline
+```
+
+Pair `osty mcp` with the public remote MCP server at `https://mcp.osty.dev/mcp` for signed Plane 1 verdicts and distro backport lookups.
 Other install paths are in [`osty-dev/osty`](https://github.com/osty-dev/osty).
 
 ## Layout

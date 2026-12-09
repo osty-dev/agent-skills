@@ -1,6 +1,6 @@
 ---
 name: osty-security
-description: Use the osty CLI to gate dependencies before they install, write and validate .osty/policy.yaml, explain offline why a package or CVE is allowed, held or blocked, sign and verify Ed25519 CI provenance with osty stamp, and move signed intelligence into air-gapped networks with osty airgap export and import. Use when a task adds, upgrades or audits npm, PyPI or Go dependencies, touches a lockfile, asks whether a package or CVE is safe, sets up CI supply-chain gates or provenance, or edits .osty/policy.yaml.
+description: Use the osty CLI to gate dependencies before they install, write and validate .osty/policy.yaml, explain offline why a package or CVE is allowed, held or blocked, sign and verify CI provenance with osty stamp, and move signed intelligence into air-gapped networks with osty airgap export and import. Use when a task adds, upgrades or audits npm, PyPI or Go dependencies, touches a lockfile, asks whether a package or CVE is safe, sets up CI supply-chain gates or provenance, or edits .osty/policy.yaml.
 ---
 
 # Osty security
@@ -70,7 +70,7 @@ When no signed advisory is cached, Osty says so and makes no claim; do not treat
 
 ## 4. Sign and verify CI provenance
 
-`osty stamp` signs an Ed25519 attestation that binds an artifact digest to its repository, commit and CI run.
+`osty stamp` signs a provenance attestation that binds an artifact digest to its repository, commit and CI run.
 In GitHub Actions and CircleCI it reads those from the environment; elsewhere pass `--repo`, `--commit-sha`, `--ci-provider` and `--ci-run-id`.
 
 ```bash
