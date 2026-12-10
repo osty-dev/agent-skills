@@ -3,7 +3,24 @@
 Osty (osty.dev) is a pre-install supply-chain firewall, runtime lineage, upgrade intelligence, and policy-governed fleet remediation platform for cloud-native software fleets.
 
 This repository publishes the `osty-security` [Agent Skill](https://agentskills.io).
-It teaches coding agents such as Claude Code, Cursor, Codex and Antigravity to drive the Apache 2.0 `osty` CLI correctly instead of guessing flags.
+It teaches coding agents such as Claude Code, Codex, Grok Build and Copilot to drive the Apache 2.0 `osty` CLI correctly instead of guessing flags.
+
+## Quick start
+
+Install the skill with [skills.sh](https://skills.sh):
+
+```bash
+npx skills add osty-dev/agent-skills
+```
+
+Install the `osty` CLI and wire it into your agent:
+
+```bash
+brew install osty-dev/tap/osty && osty init --agent
+```
+
+The skill guides the agent, and the deterministic `osty hook pre-install` hook blocks risky installs before they run with zero exceptions, whatever the model decides.
+Pair both with the public read-only MCP server at `https://mcp.osty.dev/mcp` for signed Plane 1 package, CVE backport and upgrade lookups.
 
 ## Why coding agents need a supply-chain guardrail
 
@@ -33,7 +50,7 @@ It also learns the ground rules: exit codes are the contract, verdicts come only
 
 ## Install
 
-With the [skills CLI](https://skills.sh), which detects the agents you use:
+With the [skills CLI](https://skills.sh), which detects the agents you use, including Claude Code, Codex, Grok Build and Copilot:
 
 ```bash
 npx skills add osty-dev/agent-skills
